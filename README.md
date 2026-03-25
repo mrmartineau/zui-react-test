@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# ZUI React Integration Test
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A test/example project demonstrating how to integrate [ZUI](https://github.com/mrmartineau/zui) — a CSS-first UI library — into a basic React + TypeScript + Vite application.
 
-Currently, two official plugins are available:
+## What this demonstrates
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ZUI component usage in a React project
+- Custom theme override using ZUI's CSS custom properties, with a **mauve** base theme and **rose** accent color
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Theme customisation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The default ZUI theme has been overridden in `src/index.css` using CSS custom properties:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```css
+:root {
+  /* Theme — mauve */
+  --color-theme: light-dark(var(--color-taupe-600), var(--color-taupe-400));
+  --color-background: light-dark(var(--color-taupe-50), var(--color-taupe-950));
+  --color-surface: light-dark(var(--color-taupe-100), var(--color-taupe-900));
+  --color-border: light-dark(var(--color-taupe-200), var(--color-taupe-800));
+  --color-text: light-dark(var(--color-taupe-800), var(--color-taupe-200));
+
+  /* Accent — rose */
+  --color-accent: light-dark(var(--color-rose-600), var(--color-rose-400));
+}
 ```
+
+Both light and dark modes are supported via CSS `light-dark()`.
